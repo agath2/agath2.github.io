@@ -17,6 +17,8 @@ const spy = () => {
   const line = window.innerHeight * 0.33;
   let current = sections[0];
   sections.forEach(s => { if (s.getBoundingClientRect().top <= line) current = s; });
+  // Short last sections never reach that line, so pick the last one at the bottom of the page.
+  if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = sections[sections.length - 1];
   setActive(current.id);
 };
 addEventListener('scroll', spy, { passive: true });
