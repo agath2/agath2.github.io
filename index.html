@@ -22,8 +22,8 @@
   <meta name="twitter:image" content="https://agath2.github.io/assets/og.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body class="academic">
   <a class="skip" href="#content">Skip to content</a>
@@ -73,9 +73,8 @@
     <main id="content" class="content">
       <section id="about" class="block" aria-labelledby="about-title">
         <h2 id="about-title" class="block-title">About</h2>
-        <p>I'm a senior at Tufts University double-majoring in Computer Science and Psychology. My research asks how people interpret language and how they interact with, and learn from, AI systems.</p>
-        <p>At Northeastern's <strong>Human-AI Nexus Group</strong>, I am building a game-based study of how people perceive partisan language, building on the Bridging Dictionary. At Tufts' <strong>MuLIP Lab</strong>, I worked on a human-in-the-loop reinforcement learning study comparing how people experience giving demonstrations versus preferences to an RL agent, and I'm developing an extension on whether teaching an agent helps people learn the task themselves.</p>
-        <p>Before that, I was the primary technical contributor on a museum feasibility pilot combining biometric sensing and eye tracking with the <strong>Urban Attitudes Lab</strong>. I also build software for local nonprofits through JumboCode, where I now manage a 12-person team building an AI transcription and metadata pipeline for a 42-year community video archive, and I'm a teaching assistant for Algorithms.</p>
+        <p>I'm a Computer Science and Psychology senior at Tufts, asking how people interpret language and how they interact with, and learn from, AI systems.</p>
+        <p>I currently research partisan language at Northeastern's <strong>Human-AI Nexus Group</strong> and human feedback to RL agents at Tufts' <strong>MuLIP Lab</strong>.</p>
         <p>I'm applying to master's programs in computational social science, NLP, and human-centered computing. Feel free to <a class="ext" href="mailto:agath2.h.yang@gmail.com">reach out</a>.</p>
       </section>
 
@@ -87,8 +86,12 @@
             <div>
               <h3>Undergraduate Research Assistant &middot; Human-AI Nexus Group</h3>
               <p class="context">Northeastern University &middot; Supervised by Prof. Hang Jiang</p>
-              <p>Contribute to a study building on the Bridging Dictionary, an AI-generated dictionary comparing how Democrats and Republicans use words, that uses interactive web games to examine how people perceive and frame partisan language.</p>
-              <p class="mine"><strong>My role:</strong> Literature review behind the game mechanisms, prototyping and play-testing, the study platform and image-generation pipeline, and IRB protocol drafting.</p>
+              <p class="question">How do people perceive partisan language?</p>
+              <ul class="points">
+                <li>Reviewed literature to inform four game mechanisms, then prototyped and play-tested them</li>
+                <li>Built the study platform, including an <strong>LLM and text-to-image pipeline</strong> for image stimuli</li>
+                <li>Helped refine the research questions and draft the IRB protocol</li>
+              </ul>
               <ul class="stack" aria-label="Methods"><li>Literature review</li><li>Study design</li><li>Prototyping and play-testing</li><li>IRB</li><li>Web development</li></ul>
             </div>
           </li>
@@ -97,8 +100,12 @@
             <div>
               <h3>Undergraduate Research Assistant &middot; MuLIP Lab</h3>
               <p class="context">Tufts University</p>
-              <p>Contribute to a human-in-the-loop reinforcement learning study comparing two ways people give feedback to RL agents: task demonstrations, and preferences between pairs of agent attempts.</p>
-              <p class="mine"><strong>My role:</strong> I help examine participants' enjoyment, perceived ease, and beliefs about which feedback method helps the agent most, alongside how well each method trains the agent across tasks of increasing complexity. I'm also developing an extension, drawing on the prot&eacute;g&eacute; effect, that asks whether teaching an agent through demonstrations or preferences changes how much people learn about the task itself.</p>
+              <p class="question">Do people experience teaching an RL agent differently through demonstrations than through preferences?</p>
+              <ul class="points">
+                <li>Help examine participants' enjoyment, ease, and beliefs about which method helps the agent most</li>
+                <li>Help compare how well each method trains the agent as tasks get more complex</li>
+                <li>Developing an extension: <strong>does teaching an agent help people learn the task themselves?</strong></li>
+              </ul>
               <ul class="stack" aria-label="Methods"><li>Human-in-the-loop RL</li><li>User study design</li><li>Learning by teaching</li></ul>
             </div>
           </li>
@@ -107,8 +114,12 @@
             <div>
               <h3>Undergraduate Research Assistant &middot; Urban Attitudes Lab</h3>
               <p class="context">Tufts University &middot; Supervised by Prof. Justin Hollander</p>
-              <p>Supported a pilot feasibility study with the Peabody Essex Museum to establish a multimodal research protocol for measuring visitor engagement, wayfinding, and exhibit experience.</p>
-              <p class="mine"><strong>My role:</strong> Primary technical contributor on a three-person team. I tested workflows for EmotiBit biometric sensing, Pupil Labs eye tracking, and visitor-location tracking. I aligned multi-channel EmotiBit data recorded at different sampling rates using UNIX timestamps, then applied rolling-mean smoothing and threshold analysis to find windows of interest, and explored heat-map and scanpath analysis for the eye-tracking data. I documented equipment setup and feasibility constraints and gave regular progress updates to PEM's Neuroscience Initiative team.</p>
+              <p class="question">Can biometric and eye-tracking data show how museum visitors engage and find their way?</p>
+              <ul class="points">
+                <li><strong>Primary technical contributor</strong> on a three-person feasibility pilot with the Peabody Essex Museum</li>
+                <li>Tested EmotiBit biosensing, Pupil Labs eye tracking, and location tracking</li>
+                <li>Synced signals sampled at different rates, then smoothed and thresholded them to find windows of interest</li>
+              </ul>
               <ul class="stack" aria-label="Methods"><li>Biometric sensing</li><li>Eye tracking</li><li>Signal processing</li><li>Research protocol</li></ul>
             </div>
           </li>
@@ -137,26 +148,25 @@
             <p class="when">Aug 2026 &mdash; Present</p>
             <div>
               <h3>Project Manager &middot; Somerville Media Center</h3>
-              <p>Lead a 12-person team on a year-long project to make Somerville Media Center's 40TB, 42-year video archive searchable. I work with archive staff to define requirements and oversee an AI-assisted pipeline that transcribes archived videos and generates searchable metadata, along with a staff interface for reviewing and approving the generated metadata.</p>
-              <p class="mine"><strong>My role:</strong> Requirements gathering with the client, project planning, and technical oversight of the transcription and metadata pipeline.</p>
+              <ul class="points">
+                <li>Lead a 12-person team making a <strong>40TB, 42-year</strong> community video archive searchable</li>
+                <li>Define requirements with archive staff and oversee the AI transcription and metadata pipeline</li>
+                <li>Staff <strong>review and approve</strong> the AI-generated metadata</li>
+              </ul>
             </div>
           </li>
           <li class="item">
             <p class="when">Sep 2025 &mdash; May 2026</p>
             <div>
               <h3>Full Stack Developer &middot; Boston&rsquo;s Higher Ground</h3>
-              <p>Built an internal reporting dashboard for Boston's Higher Ground, a nonprofit community collaborative, presenting housing-support trends and school-partnership metrics. Private client project with no public demo.</p>
-              <p class="mine"><strong>My role:</strong> Built reusable D3.js and React chart components with date and location filters, and the flow for selecting charts into PDF reports and saving archived reports. Supported Vercel deployment and debugged chart-rendering and front-end integration issues in a multi-contributor codebase.</p>
-              <ul class="stack" aria-label="Tech stack"><li>React</li><li>D3.js</li><li>Vercel</li></ul>
+              <p>Built D3.js and React reporting charts with PDF export for a nonprofit. Private client project.</p>
             </div>
           </li>
           <li class="item">
             <p class="when">Sep 2024 &mdash; May 2025</p>
             <div>
               <h3>Front-End Developer &middot; West Medford Community Center</h3>
-              <p>Built a community newsletter platform for a local nonprofit to publish and organize news, events, programs, highlights, and newsletter archives.</p>
-              <p class="mine"><strong>My role:</strong> Implemented content submission, admin approval, category filtering, newsletter subscription, and role-based access with React, Next.js, and NextAuth, and integrated MongoDB with Prisma to store newsletter records and archive metadata.</p>
-              <ul class="stack" aria-label="Tech stack"><li>React</li><li>Next.js</li><li>NextAuth</li><li>MongoDB</li><li>Prisma</li></ul>
+              <p>Built a newsletter platform for a local nonprofit with React, Next.js, and MongoDB.</p>
             </div>
           </li>
         </ul>
@@ -170,8 +180,12 @@
             <div>
               <h3>Text Reading Level Classifier</h3>
               <p class="context">Mar 2026</p>
-              <p>A classifier that predicts whether a passage is easier or harder to read, built from UK Key Stage reading-level labels.</p>
-              <p class="mine"><strong>My role:</strong> Built with one partner. We converted Key Stage labels into a binary difficulty task and compared bag-of-words, character n-gram, and PCA-reduced BERT features across Logistic Regression, Gradient Boosting, XGBoost, and SVC models, reaching 0.735 AUROC on unseen test data (top 10 on the course leaderboard). A confidence analysis showed where the features failed, such as lower-level passages with technical vocabulary being classified as harder.</p>
+              <p>Predicts whether a passage is easier or harder to read. Built with one partner.</p>
+              <ul class="points">
+                <li>Compared bag-of-words, character n-gram, and BERT features across four model types</li>
+                <li><strong>0.735 AUROC</strong> on unseen test data, top 10 on the course leaderboard</li>
+                <li>Confidence analysis showed failures, such as technical vocabulary making easy passages look hard</li>
+              </ul>
               <ul class="stack" aria-label="Tech stack"><li>Python</li><li>scikit-learn</li><li>BERT</li></ul>
             </div>
           </li>
@@ -180,8 +194,8 @@
             <div>
               <h3><a class="title-link" href="https://bridge-dictionary.vercel.app" target="_blank" rel="noopener noreferrer">Bridging Dictionary<svg class="arrow" viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z" clip-rule="evenodd"/></svg><span class="sr-only"> (opens in a new tab)</span></a></h3>
               <p class="context">Human-AI Nexus Group, Northeastern</p>
-              <p>A game-based web study of how people across the political spectrum perceive partisan language, run by Northeastern's Human-AI Nexus Group.</p>
-              <p class="mine"><strong>My role:</strong> I reviewed literature across cognitive, social, and cultural psychology to inform four game mechanisms (Attribution, Imagery, Association, and Charades), then built and play-tested the prototypes. I built the web platform the study runs on, including an LLM and text-to-image pipeline that creates the Imagery stimuli. I helped narrow the study to Attribution and Association, refine its research questions on perceived versus actual partisan word use, and draft the IRB protocol.</p>
+              <p>A game-based web study of how people perceive partisan language.</p>
+              <p class="mine"><strong>My role:</strong> Literature review, prototyping, study platform, and IRB drafting.</p>
             </div>
           </li>
           <li class="item project">
@@ -190,7 +204,11 @@
               <h3><a class="title-link" href="https://jumbo-find.vercel.app" target="_blank" rel="noopener noreferrer">JumboFind<svg class="arrow" viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z" clip-rule="evenodd"/></svg><span class="sr-only"> (opens in a new tab)</span></a></h3>
               <p class="context">Feb 2026 &middot; JumboHack26</p>
               <p>A campus lost-and-found app with a live map of lost items and AI-assisted listings.</p>
-              <p class="mine"><strong>My role:</strong> Led full-stack development on a team of six. I designed the data flow for submitting, storing, and retrieving items in SQLite, built the Mapbox GL map with live location markers, and integrated the Gemini API to fill in item descriptions and likely locations from uploaded photos.</p>
+              <ul class="points">
+                <li><strong>Led full-stack development</strong> on a team of six</li>
+                <li>Built the SQLite data flow and a live Mapbox map</li>
+                <li>Added Gemini autofill for descriptions and locations from photos</li>
+              </ul>
               <ul class="stack" aria-label="Tech stack"><li>Next.js</li><li>React</li><li>SQLite</li><li>Mapbox GL</li><li>Gemini API</li></ul>
             </div>
           </li>

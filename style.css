@@ -185,3 +185,11 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   .academic .nav { margin-top: 24px; }
   .academic .nav a { padding: 3px 0; }
 }
+
+/* Master's page: research question first, then short bullets in slightly larger, lighter text. */
+.academic .item p:not(.when):not(.context), .academic .points { font-size: .9375rem; line-height: 1.55; }
+.academic .item .question { font-style: italic; color: var(--strong); }
+.points { list-style: disc; margin: 8px 0 0; padding-left: 18px; color: #b4c0d3; }
+.points li + li { margin-top: 4px; }
+.points li::marker { color: var(--muted); }
+
