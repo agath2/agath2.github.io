@@ -1,0 +1,76 @@
+:root {
+  --bg: #131418;
+  --text: #f4f4f6;
+  --muted: #9a9ca8;
+  --blue: #2424ff;
+  --paper: #fbfaf7;
+  --ink: #1b1c22;
+  --ink-soft: #55575f;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); font-family: "DM Sans", system-ui, sans-serif; line-height: 1.55; overflow-x: hidden; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #8f8fff; outline-offset: 3px; }
+
+.top { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 24px 32px; }
+.brand { margin: 0; font-weight: 700; font-size: 1.25rem; }
+.top nav { display: flex; gap: 24px; }
+.top nav a { text-decoration: none; color: var(--muted); }
+.top nav a:hover { color: var(--text); }
+
+.stage { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; max-width: 1200px; min-height: calc(100vh - 90px); margin: 0 auto; padding: 16px 32px 48px; }
+
+/* Left side */
+.desk { display: grid; align-items: center; min-height: 560px; }
+.intro h1 { margin: 0 0 20px; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.15; letter-spacing: -0.01em; }
+.intro p { margin: 0 0 8px; color: var(--muted); font-size: 1.05rem; }
+.intro .hint { margin-top: 32px; color: var(--text); font-size: .95rem; }
+
+.paper { position: relative; z-index: 5; padding: 36px 40px; border-radius: 6px; background: var(--paper); color: var(--ink); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .7); transform-origin: top left; }
+.paper h2 { margin: 4px 0 2px; font-size: 1.9rem; line-height: 1.15; }
+.meta { margin: 0; color: var(--blue); font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.role { margin: 0; color: var(--ink-soft); font-size: .9rem; }
+.question { margin: 20px 0 0; font-size: 1.15rem; font-style: italic; line-height: 1.4; }
+.paper ul { margin: 16px 0 0; padding-left: 18px; font-size: .97rem; }
+.paper li + li { margin-top: 6px; }
+.paper li::marker { color: var(--blue); }
+.paper img { display: block; width: 100%; max-width: 280px; height: auto; margin-top: 16px; border: 1px solid #ddd9d0; border-radius: 4px; }
+.tags { margin: 20px 0 0; padding-top: 14px; border-top: 1px solid #e4e0d8; color: var(--ink-soft); font-size: .82rem; }
+.go { display: inline-block; margin-top: 14px; color: var(--blue); font-weight: 700; }
+
+/* Right side: folder. Layers from back to front: back panel, files, front flap. */
+.folder { --strip: 54px; position: relative; width: 100%; max-width: 500px; height: 470px; justify-self: end; }
+.back { position: absolute; inset: 54px 0 0; border-radius: 6px 22px 22px 22px; background: #1a1ac4; }
+.back::before { content: ""; position: absolute; left: 0; top: -30px; width: 38%; height: 40px; border-radius: 14px 14px 0 0; background: inherit; }
+
+.files { position: absolute; top: 76px; bottom: 16px; left: 26px; right: 26px; clip-path: inset(-60px -40px 0 -40px); }
+/* Each button is only as tall as its visible strip, so lifting a sheet never moves the hover target. */
+.file { position: relative; display: block; width: 100%; height: var(--strip); padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.sheet { position: absolute; left: 0; right: 0; top: 0; height: 220px; display: flex; justify-content: space-between; align-items: flex-start; padding: 15px 20px; border-radius: 8px 8px 0 0; background: var(--paper); box-shadow: 0 -6px 14px rgba(0, 0, 0, .22); pointer-events: none; transition: transform .25s cubic-bezier(.2, .8, .2, 1), background-color .25s; }
+.file:nth-child(1) .sheet { background: #c9c9d4; margin: 0 18px; }
+.file:nth-child(2) .sheet { background: #dcdce4; margin: 0 12px; }
+.file:nth-child(3) .sheet { background: #edecf0; margin: 0 6px; }
+.label { font-weight: 700; }
+.year { color: var(--ink-soft); font-size: .85rem; }
+.file:hover .sheet, .file:focus-visible .sheet { transform: translateY(-14px) rotate(-1deg); }
+/* The sheet that has been taken out leaves a solid, dashed empty slot. */
+.file[aria-pressed="true"] .sheet { transform: none; background: #1a1ac4; box-shadow: none; outline: 2px dashed rgba(255, 255, 255, .6); outline-offset: -6px; color: #fff; }
+.file[aria-pressed="true"] .year { color: #fff; }
+
+.front { position: absolute; left: -10px; right: 10px; bottom: 0; height: 158px; display: flex; align-items: flex-end; padding: 26px 32px; border-radius: 26px 26px 22px 22px; background: var(--blue); box-shadow: 0 -10px 24px rgba(0, 0, 0, .25); transform: skewX(2deg); font-weight: 700; font-size: 1.15rem; pointer-events: none; }
+
+@media (max-width: 860px) {
+  .stage { grid-template-columns: 1fr; gap: 32px; align-items: start; padding: 8px 20px 40px; }
+  .top { padding: 20px; }
+  .top nav { gap: 16px; }
+  .folder { order: -1; justify-self: center; height: 420px; }
+  .front { height: 108px; }
+  .desk { min-height: 0; }
+  .paper { padding: 26px 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet { transition: none; }
+}
