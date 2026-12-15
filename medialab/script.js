@@ -90,8 +90,21 @@ files.forEach(file => {
     }
   });
 });
-addEventListener('keydown', e => { if (e.key === 'Escape') putBack(); });
+// Esc closes an open enlarged photo first (the browser handles that); otherwise it puts the paper back.
+addEventListener('keydown', e => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) putBack(); });
+
+// Photos on a paper open larger in a dialog.
+const box = document.getElementById('lightbox');
+const boxImg = document.getElementById('lightbox-img');
+document.querySelectorAll('.zoom').forEach(btn => {
+  btn.addEventListener('click', () => {
+    boxImg.src = btn.dataset.full;
+    boxImg.alt = btn.dataset.alt;
+    box.showModal();
+  });
+});
+box.addEventListener('click', e => { if (e.target === box) box.close(); }); // the dimmed backdrop
 // A click on the blank background (not the paper, the folder itself, or a link) puts it back too.
 addEventListener('click', e => {
-  if (!e.target.closest('.paper, .file, .back, .divider, .front, a')) putBack();
+  if (!e.target.closest('.paper, .file, .back, .divider, .front, dialog, a')) putBack();
 });

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
   <header class="top">
@@ -72,6 +72,20 @@
       </article>
 
       <article class="paper" id="paper-smc" aria-labelledby="h-smc" hidden>
+        <div class="photos">
+          <figure class="photo tilt-a">
+            <button class="zoom" type="button" data-full="../assets/smc-poster.webp" data-alt="Poster from the mid-year presentation: the problem, the solution, the tech stack, current progress, and screens of the staff video queue and review page.">
+              <img src="../assets/smc-poster.webp" alt="Poster from the mid-year presentation: the problem, the solution, the tech stack, current progress, and screens of the staff video queue and review page." width="1200" height="1031" loading="lazy">
+            </button>
+            <figcaption>Mid-year presentation poster</figcaption>
+          </figure>
+          <figure class="photo tilt-b">
+            <button class="zoom" type="button" data-full="../assets/smc-diagram.webp" data-alt="System diagram: video is copied one way from the Cablecast server to a processing workstation that ingests, queues, transcribes, and summarizes it. Results go to a database that staff review and search through a web interface, and only approved metadata is exported.">
+              <img src="../assets/smc-diagram.webp" alt="System diagram: video is copied one way from the Cablecast server to a processing workstation that ingests, queues, transcribes, and summarizes it. Results go to a database that staff review and search through a web interface, and only approved metadata is exported." width="1200" height="879" loading="lazy">
+            </button>
+            <figcaption>System design: only staff-approved metadata leaves</figcaption>
+          </figure>
+        </div>
         <p class="meta">Aug 2026 &mdash; Present &middot; JumboCode, Tufts University</p>
         <h2 id="h-smc">Somerville Media Center</h2>
         <p class="role">Project Manager</p>
@@ -139,6 +153,11 @@
     </div>
   </main>
 
-  <script src="script.js?v=5"></script>
+  <dialog class="lightbox" id="lightbox" aria-label="Enlarged image">
+    <form method="dialog"><button class="close" aria-label="Close image">&times;</button></form>
+    <img id="lightbox-img" alt="">
+  </dialog>
+
+  <script src="script.js?v=6"></script>
 </body>
 </html>
