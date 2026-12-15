@@ -1,10 +1,9 @@
-// Pointing at, focusing, or tapping a file takes its paper out of the folder.
+// Clicking or tapping a file takes its paper out of the folder.
 // The paper stays on the desk until another one is chosen (Esc puts it back).
 const files = [...document.querySelectorAll('.file')];
 const intro = document.getElementById('intro');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 let current = null;
-let timer = null;
 
 const paperFor = file => document.getElementById(file.getAttribute('aria-controls'));
 
@@ -45,12 +44,7 @@ function putBack() {
 }
 
 files.forEach(file => {
-  // A short pause, so sweeping the mouse across the folder doesn't pull every file.
-  file.addEventListener('pointerenter', e => {
-    if (e.pointerType === 'mouse') timer = setTimeout(() => takeOut(file), 140);
-  });
-  file.addEventListener('pointerleave', () => clearTimeout(timer));
-  file.addEventListener('focus', () => takeOut(file));
+  // Hovering only nudges the sheet up (see style.css). A click, tap, Enter or Space takes it out.
   file.addEventListener('click', () => {
     takeOut(file);
     // On narrow screens the paper sits below the folder.
