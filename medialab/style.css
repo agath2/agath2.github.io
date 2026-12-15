@@ -20,7 +20,7 @@ a { color: inherit; }
 .top nav a { text-decoration: none; color: var(--muted); }
 .top nav a:hover { color: var(--text); }
 
-.stage { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; max-width: 1200px; min-height: calc(100vh - 90px); margin: 0 auto; padding: 16px 32px 48px; }
+.stage { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; max-width: 1200px; min-height: calc(100vh - 90px); margin: 0 auto; padding: 16px 32px 24px; }
 
 /* Left side */
 .desk { display: grid; align-items: center; min-height: 560px; }
@@ -40,35 +40,49 @@ a { color: inherit; }
 .tags { margin: 20px 0 0; padding-top: 14px; border-top: 1px solid #e4e0d8; color: var(--ink-soft); font-size: .82rem; }
 .go { display: inline-block; margin-top: 14px; color: var(--blue); font-weight: 700; }
 
-/* Right side: folder. Layers from back to front: back panel, files, front flap. */
-.folder { --strip: 54px; position: relative; width: 100%; max-width: 500px; height: 470px; justify-self: end; }
-.back { position: absolute; inset: 54px 0 0; border-radius: 6px 22px 22px 22px; background: #1a1ac4; }
-.back::before { content: ""; position: absolute; left: 0; top: -30px; width: 38%; height: 40px; border-radius: 14px 14px 0 0; background: inherit; }
+/* Right side: folder. Layers from back to front: back panel, three dividers with their files, front flap. */
+.folder { --strip: 42px; position: relative; width: 100%; max-width: 500px; height: 600px; justify-self: end; }
+.back { position: absolute; inset: 40px 0 0; border-radius: 6px 22px 22px 22px; background: #1a1ac4; }
+.back::before { content: ""; position: absolute; left: 0; top: -28px; width: 38%; height: 40px; border-radius: 14px 14px 0 0; background: inherit; }
 
-.files { position: absolute; top: 76px; bottom: 16px; left: 26px; right: 26px; clip-path: inset(-60px -40px 0 -40px); }
+/* keeps the sheets and dividers inside the folder */
+.files { position: absolute; top: 56px; bottom: 16px; left: 22px; right: 22px; overflow: hidden; isolation: isolate; }
+
+.divider { position: relative; padding-top: 42px; }
+.divider::before { content: ""; position: absolute; left: 0; right: 0; top: 32px; height: 520px; border-radius: 6px 12px 0 0; background: var(--divider); box-shadow: 0 -8px 16px rgba(0, 0, 0, .25); z-index: -1; }
+.tab { position: absolute; top: 0; margin: 0; height: 33px; padding: 6px 22px; border-radius: 12px 12px 0 0; background: var(--divider); font-size: .9rem; font-weight: 700; white-space: nowrap; }
+/* each divider is its own layer, and the tabs are staggered like a filing folder */
+.divider.research { --divider: #5a5aff; z-index: 1; }
+.divider.projects { --divider: #4545f5; z-index: 2; }
+.divider.community { --divider: #3434e6; z-index: 3; }
+.research .tab { left: 0; }
+.projects .tab { left: 34%; }
+.community .tab { right: 0; }
+
 /* Each button is only as tall as its visible strip, so lifting a sheet never moves the hover target. */
-.file { position: relative; display: block; width: 100%; height: var(--strip); padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
-.sheet { position: absolute; left: 0; right: 0; top: 0; height: 220px; display: flex; justify-content: space-between; align-items: flex-start; padding: 15px 20px; border-radius: 8px 8px 0 0; background: var(--paper); box-shadow: 0 -6px 14px rgba(0, 0, 0, .22); pointer-events: none; transition: transform .25s cubic-bezier(.2, .8, .2, 1), background-color .25s; }
-.file:nth-child(1) .sheet { background: #c9c9d4; margin: 0 18px; }
-.file:nth-child(2) .sheet { background: #dcdce4; margin: 0 12px; }
-.file:nth-child(3) .sheet { background: #edecf0; margin: 0 6px; }
+.file { position: relative; display: block; width: calc(100% - 24px); margin: 0 12px; height: var(--strip); padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.sheet { position: absolute; left: 0; right: 0; top: 0; height: 200px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 10px 18px; border-radius: 8px 8px 0 0; background: var(--paper); box-shadow: 0 -5px 12px rgba(0, 0, 0, .22); pointer-events: none; transition: transform .25s cubic-bezier(.2, .8, .2, 1), background-color .25s; }
+.file:nth-of-type(1) .sheet { background: #e4e3ea; margin: 0 8px; }
+.file:nth-of-type(2) .sheet { background: #f0eff1; margin: 0 4px; }
 .label { font-weight: 700; }
 .year { color: var(--ink-soft); font-size: .85rem; }
-.file:hover .sheet, .file:focus-visible .sheet { transform: translateY(-14px) rotate(-1deg); }
+.file:hover .sheet, .file:focus-visible .sheet { transform: translateY(-12px) rotate(-1deg); }
 /* The sheet that has been taken out leaves a solid, dashed empty slot. */
-.file[aria-pressed="true"] .sheet { transform: none; background: #1a1ac4; box-shadow: none; outline: 2px dashed rgba(255, 255, 255, .6); outline-offset: -6px; color: #fff; }
+.file[aria-pressed="true"] .sheet { transform: none; background: #1a1ac4; box-shadow: none; outline: 2px dashed rgba(255, 255, 255, .6); outline-offset: -5px; color: #fff; }
 .file[aria-pressed="true"] .year { color: #fff; }
 
-.front { position: absolute; left: -10px; right: 10px; bottom: 0; height: 158px; display: flex; align-items: flex-end; padding: 26px 32px; border-radius: 26px 26px 22px 22px; background: var(--blue); box-shadow: 0 -10px 24px rgba(0, 0, 0, .25); transform: skewX(2deg); font-weight: 700; font-size: 1.15rem; pointer-events: none; }
+.front { position: absolute; left: -10px; right: 10px; bottom: 0; height: 110px; display: flex; align-items: flex-end; padding: 24px 32px; border-radius: 26px 26px 22px 22px; background: var(--blue); box-shadow: 0 -10px 24px rgba(0, 0, 0, .25); transform: skewX(2deg); font-weight: 700; font-size: 1.15rem; pointer-events: none; }
 
 @media (max-width: 860px) {
   .stage { grid-template-columns: 1fr; gap: 32px; align-items: start; padding: 8px 20px 40px; }
   .top { padding: 20px; }
   .top nav { gap: 16px; }
-  .folder { order: -1; justify-self: center; height: 420px; }
-  .front { height: 108px; }
+  .folder { order: -1; justify-self: center; }
   .desk { min-height: 0; }
   .paper { padding: 26px 22px; }
+  .label { font-size: .875rem; white-space: nowrap; }
+  .sheet { padding-left: 12px; padding-right: 12px; }
+  .year { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
