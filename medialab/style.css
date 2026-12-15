@@ -64,12 +64,11 @@ a { color: inherit; }
 .sheet { position: absolute; left: 0; right: 0; top: 0; height: 200px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 10px 18px; border-radius: 8px 8px 0 0; background: var(--paper); box-shadow: 0 -5px 12px rgba(0, 0, 0, .22); pointer-events: none; transition: transform .25s cubic-bezier(.2, .8, .2, 1), background-color .25s; }
 .file:nth-of-type(1) .sheet { background: #e4e3ea; margin: 0 8px; }
 .file:nth-of-type(2) .sheet { background: #f0eff1; margin: 0 4px; }
-.title { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.title { flex: 1 1 auto; min-width: 0; }
 .label { font-weight: 700; }
-/* lab marks beside a title; they take the sheet's ink colour (white once the file is pulled out) */
-.labs { display: inline-flex; align-items: center; gap: 6px; pointer-events: auto; }
+/* lab marks sit on the right of the sheet, just before the year; they take the sheet's ink colour (white once pulled out) */
+.labs { flex: none; display: inline-flex; align-items: center; gap: 6px; margin: 3px 0 0 auto; pointer-events: auto; }
 .lab-logo { display: block; width: 17px; height: 17px; fill: currentColor; opacity: .9; }
-.lab-ccc { display: inline-block; padding: 1px 4px; border: 1.5px solid currentColor; border-radius: 4px; font-size: .62rem; font-weight: 800; letter-spacing: .05em; line-height: 1.25; opacity: .9; }
 /* A long name gets a taller strip and wraps to two lines. */
 .file.two-line { height: calc(var(--strip) + 18px); }
 .two-line .label { line-height: 1.3; }
