@@ -28,8 +28,9 @@ function takeOut(file) {
   const dx = from.left - to.left;
   const dy = from.top - to.top;
   const s = from.width / to.width;
+  const tilt = getComputedStyle(file.closest('.folder')).getPropertyValue('--tilt'); // start at the folder's angle
   paper.animate([
-    { transform: `translate(${dx}px, ${dy}px) scale(${s})`, opacity: .6 },
+    { transform: `translate(${dx}px, ${dy}px) scale(${s}) rotate(${tilt})`, opacity: .6 },
     { transform: `translate(${dx}px, ${dy - 90}px) scale(${s}) rotate(-4deg)`, opacity: 1, offset: .35 },
     { transform: 'none', opacity: 1 }
   ], { duration: 650, easing: 'cubic-bezier(.3, .7, .2, 1)' });

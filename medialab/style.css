@@ -23,7 +23,7 @@ a { color: inherit; }
 .stage { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; max-width: 1200px; min-height: calc(100vh - 90px); margin: 0 auto; padding: 16px 32px 24px; }
 
 /* Left side */
-.desk { display: grid; align-items: center; min-height: 560px; }
+.desk { display: grid; align-items: center; min-height: 560px; padding-right: 24px; }
 .intro h1 { margin: 0 0 20px; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.15; letter-spacing: -0.01em; }
 .intro p { margin: 0 0 8px; color: var(--muted); font-size: 1.05rem; }
 .intro .hint { margin-top: 32px; color: var(--text); font-size: .95rem; }
@@ -41,7 +41,7 @@ a { color: inherit; }
 .go { display: inline-block; margin-top: 14px; color: var(--blue); font-weight: 700; }
 
 /* Right side: folder. Layers from back to front: back panel, three dividers with their files, front flap. */
-.folder { --strip: 42px; position: relative; width: 100%; max-width: 500px; height: 600px; justify-self: end; }
+.folder { --strip: 42px; --tilt: 4deg; position: relative; width: 100%; max-width: 460px; height: 600px; margin-right: 24px; justify-self: end; transform: rotate(var(--tilt)); }
 .back { position: absolute; inset: 40px 0 0; border-radius: 6px 22px 22px 22px; background: #1a1ac4; }
 .back::before { content: ""; position: absolute; left: 0; top: -28px; width: 38%; height: 40px; border-radius: 14px 14px 0 0; background: inherit; }
 
@@ -71,14 +71,14 @@ a { color: inherit; }
 .file[aria-pressed="true"] .sheet { transform: none; background: #1a1ac4; box-shadow: none; outline: 2px dashed rgba(255, 255, 255, .6); outline-offset: -5px; color: #fff; }
 .file[aria-pressed="true"] .year { color: #fff; }
 
-.front { position: absolute; left: -10px; right: 10px; bottom: 0; height: 110px; display: flex; align-items: flex-end; padding: 24px 32px; border-radius: 26px 26px 22px 22px; background: var(--blue); box-shadow: 0 -10px 24px rgba(0, 0, 0, .25); transform: skewX(2deg); font-weight: 700; font-size: 1.15rem; pointer-events: none; }
+.front { position: absolute; left: -20px; right: 20px; bottom: -4px; height: 116px; display: flex; align-items: flex-end; padding: 24px 32px; border-radius: 24px 40px 20px 24px; background: var(--blue); box-shadow: 0 -10px 24px rgba(0, 0, 0, .25); transform: skewX(9deg); transform-origin: bottom center; font-weight: 700; font-size: 1.15rem; pointer-events: none; }
 
 @media (max-width: 860px) {
   .stage { grid-template-columns: 1fr; gap: 32px; align-items: start; padding: 8px 20px 40px; }
   .top { padding: 20px; }
   .top nav { gap: 16px; }
-  .folder { order: -1; justify-self: center; }
-  .desk { min-height: 0; }
+  .folder { --tilt: 2.5deg; order: -1; justify-self: center; width: calc(100% - 28px); margin: 8px 0 0; }
+  .desk { min-height: 0; padding-right: 0; }
   .paper { padding: 26px 22px; }
   .label { font-size: .875rem; white-space: nowrap; }
   .sheet { padding-left: 12px; padding-right: 12px; }
