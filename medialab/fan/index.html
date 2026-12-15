@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agatha Yang — Selected research (fanned preview)</title>
+  <meta name="description" content="Selected research and projects by Agatha Yang.">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <header class="top">
+    <p class="brand">Agatha Yang</p>
+    <nav aria-label="Contact">
+      <a href="https://github.com/agath2" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/agath2y/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="mailto:agath2.h.yang@gmail.com">Email</a>
+    </nav>
+  </header>
+
+  <main class="stage">
+    <!-- LEFT: the intro, or whichever paper has been pulled out -->
+    <div class="desk">
+      <div class="intro" id="intro">
+        <h1>I study how people interpret language, and how they learn with AI.</h1>
+        <p>CS &amp; Psychology senior at Tufts University.</p>
+        <p class="hint">Click a file to take it out of the folder.</p>
+      </div>
+
+      <article class="paper" id="paper-nexus" aria-labelledby="h-nexus" hidden>
+        <p class="meta">Jun 2026 &mdash; Present &middot; Northeastern University</p>
+        <h2 id="h-nexus">Human-AI Nexus Group</h2>
+        <p class="role">Undergraduate Research Assistant &middot; Supervised by Prof. Hang Jiang</p>
+        <p class="question">How do people perceive partisan language?</p>
+        <ul>
+          <li>Reviewed literature to inform four game mechanisms, then prototyped and play-tested them</li>
+          <li>Built the study platform, including an LLM and text-to-image pipeline for image stimuli</li>
+          <li>Helped refine the research questions and draft the IRB protocol</li>
+        </ul>
+        <p class="tags">Literature review &middot; Study design &middot; Prototyping &middot; Web development</p>
+        <a class="go" href="https://bridge-dictionary.vercel.app" target="_blank" rel="noopener noreferrer">Visit the study site &#8599;</a>
+      </article>
+
+      <article class="paper" id="paper-mulip" aria-labelledby="h-mulip" hidden>
+        <p class="meta">May 2026 &mdash; Present &middot; Tufts University</p>
+        <h2 id="h-mulip">MuLIP Lab</h2>
+        <p class="role">Undergraduate Research Assistant</p>
+        <p class="question">Do people experience teaching an RL agent differently through demonstrations than through preferences?</p>
+        <ul>
+          <li>Help examine participants' enjoyment, ease, and beliefs about which method helps the agent most</li>
+          <li>Help compare how well each method trains the agent as tasks get more complex</li>
+          <li>Developing an extension: does teaching an agent help people learn the task themselves?</li>
+        </ul>
+        <p class="tags">Human-in-the-loop RL &middot; User study design &middot; Learning by teaching</p>
+      </article>
+
+      <article class="paper" id="paper-urban" aria-labelledby="h-urban" hidden>
+        <p class="meta">May 2025 &mdash; Dec 2025 &middot; Tufts University</p>
+        <h2 id="h-urban">Urban Attitudes Lab</h2>
+        <p class="role">Undergraduate Research Assistant &middot; Supervised by Prof. Justin Hollander</p>
+        <p class="question">Can biometric and eye-tracking data show how museum visitors engage and find their way?</p>
+        <ul>
+          <li>Primary technical contributor on a three-person feasibility pilot with the Peabody Essex Museum</li>
+          <li>Tested EmotiBit biosensing, Pupil Labs eye tracking, and location tracking</li>
+          <li>Synced signals sampled at different rates, then smoothed and thresholded them to find windows of interest</li>
+        </ul>
+        <p class="tags">Biometric sensing &middot; Eye tracking &middot; Signal processing</p>
+      </article>
+
+      <article class="paper" id="paper-jumbofind" aria-labelledby="h-jumbofind" hidden>
+        <p class="meta">Feb 2026 &middot; JumboHack26</p>
+        <h2 id="h-jumbofind">JumboFind</h2>
+        <p class="role">A campus lost-and-found app with a live map and AI-assisted listings</p>
+        <img src="../../assets/project-jumbofind.webp" alt="Home page of JumboFind, the Tufts lost and found app" width="400" height="250">
+        <ul>
+          <li>Led full-stack development on a team of six</li>
+          <li>Built the SQLite data flow and a live Mapbox map</li>
+          <li>Added Gemini autofill for descriptions and locations from photos</li>
+        </ul>
+        <p class="tags">Next.js &middot; React &middot; SQLite &middot; Mapbox GL &middot; Gemini API</p>
+        <a class="go" href="https://jumbo-find.vercel.app" target="_blank" rel="noopener noreferrer">Visit the live site &#8599;</a>
+      </article>
+      <article class="paper" id="paper-classifier" aria-labelledby="h-classifier" hidden>
+        <p class="meta">Mar 2026</p>
+        <h2 id="h-classifier">Text Reading Level Classifier</h2>
+        <p class="role">Predicts whether a passage is easier or harder to read. Built with one partner.</p>
+        <ul>
+          <li>Compared bag-of-words, character n-gram, and BERT features across four model types</li>
+          <li>0.735 AUROC on unseen test data, top 10 on the course leaderboard</li>
+          <li>Confidence analysis showed failures, such as technical vocabulary making easy passages look hard</li>
+        </ul>
+        <p class="tags">Python &middot; scikit-learn &middot; BERT</p>
+      </article>
+
+      <article class="paper" id="paper-climbing" aria-labelledby="h-climbing" hidden>
+        <p class="meta">May 2025 &mdash; Present</p>
+        <h2 id="h-climbing">Tufts Climbing Team</h2>
+        <p class="role">Captain</p>
+        <ul>
+          <li>Oversee three sub-teams totaling 100+ students</li>
+          <li>Negotiated an ongoing partnership with a local climbing gym for accessible memberships and consistent practice times</li>
+        </ul>
+      </article>
+
+      <article class="paper" id="paper-cssa" aria-labelledby="h-cssa" hidden>
+        <p class="meta">May 2025 &mdash; May 2026</p>
+        <h2 id="h-cssa">Tufts Chinese Students and Scholars Association</h2>
+        <p class="role">President</p>
+        <ul>
+          <li>Led four departments totaling 40+ members</li>
+          <li>Ran campus-wide events drawing 200+ participants</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- RIGHT: the folder -->
+    <div class="folder" role="group" aria-label="Research, project, and community files">
+        <div class="fold" aria-hidden="true"></div>
+        <div class="back" style="--y:30" aria-hidden="true"></div>
+        <div class="panel research" style="--y:76" aria-hidden="true"></div>
+        <h2 class="tab research" style="--y:44">Research</h2>
+        <button class="file" type="button" style="--y:86" aria-controls="paper-nexus" aria-pressed="false"><span class="sheet" aria-hidden="true"></span><span class="label">Partisan language</span><span class="year">2026</span></button>
+        <button class="file" type="button" style="--y:128" aria-controls="paper-mulip" aria-pressed="false"><span class="sheet" aria-hidden="true"></span><span class="label">Teaching RL agents</span><span class="year">2026</span></button>
+        <button class="file" type="button" style="--y:170" aria-controls="paper-urban" aria-pressed="false"><span class="sheet" aria-hidden="true"></span><span class="label">Museum biosensing</span><span class="year">2025</span></button>
+        <div class="panel projects" style="--y:246" aria-hidden="true"></div>
+        <h2 class="tab projects" style="--y:214">Projects</h2>
+        <button class="file" type="button" style="--y:256" aria-controls="paper-jumbofind" aria-pressed="false"><span class="sheet" aria-hidden="true"></span><span class="label">JumboFind</span><span class="year">2026</span></button>
+        <button class="file" type="button" style="--y:298" aria-controls="paper-classifier" aria-pressed="false"><span class="sheet" aria-hidden="true"></span><span class="label">Reading level classifier</span><span class="year">2026</span></button>
+        <div class="panel community" style="--y:374" aria-hidden="true"></div>
+        <h2 class="tab community" style="--y:342">Community engagement</h2>
+        <button class="file" type="button" style="--y:384" aria-controls="paper-climbing" aria-pressed="false"><span class="sheet" aria-hidden="true"></span><span class="label">Climbing team captain</span><span class="year">2025</span></button>
+        <button class="file" type="button" style="--y:426" aria-controls="paper-cssa" aria-pressed="false"><span class="sheet" aria-hidden="true"></span><span class="label">Chinese Students and Scholars</span><span class="year">2025</span></button>
+        <div class="front" aria-hidden="true"><span>Selected work</span></div>
+    </div>
+  </main>
+
+  <script src="../script.js?v=2"></script>
+</body>
+</html>
