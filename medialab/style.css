@@ -70,8 +70,9 @@ a { color: inherit; }
 /* The sheet that has been taken out leaves a solid, dashed empty slot. */
 .file[aria-pressed="true"] .sheet { transform: none; background: #1a1ac4; box-shadow: none; outline: 2px dashed rgba(255, 255, 255, .6); outline-offset: -5px; color: #fff; }
 .file[aria-pressed="true"] .year { color: #fff; }
+.file[aria-pressed="true"] .sheet { pointer-events: auto; }
 
-.front { position: absolute; left: -10px; right: 10px; bottom: 0; height: 110px; display: flex; align-items: flex-end; padding: 24px 32px; border-radius: 26px 26px 22px 22px; background: var(--blue); box-shadow: 0 -10px 24px rgba(0, 0, 0, .25); transform: skewX(2deg); font-weight: 700; font-size: 1.15rem; pointer-events: none; }
+.front { position: absolute; left: -10px; right: 10px; bottom: 0; height: 110px; display: flex; align-items: flex-end; padding: 24px 32px; border-radius: 26px 26px 22px 22px; background: var(--blue); box-shadow: 0 -10px 24px rgba(0, 0, 0, .25); transform: skewX(2deg); font-weight: 700; font-size: 1.15rem; }
 
 @media (max-width: 860px) {
   .stage { grid-template-columns: 1fr; gap: 32px; align-items: start; padding: 8px 20px 40px; }
