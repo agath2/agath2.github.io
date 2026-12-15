@@ -87,7 +87,13 @@ a { color: inherit; }
 
 .lightbox { width: min(94vw, 1100px); max-height: 92vh; padding: 14px; border: 0; border-radius: 6px; background: var(--paper); color: var(--ink); box-shadow: 0 30px 80px rgba(0, 0, 0, .7); }
 .lightbox::backdrop { background: rgba(8, 8, 12, .82); }
-.lightbox img { display: block; width: 100%; max-height: calc(92vh - 28px); object-fit: contain; }
+.lightbox-scroll { overflow: auto; max-height: calc(92vh - 28px); }
+.lightbox-zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.lightbox:not(.actual) img { display: block; width: auto; max-width: 100%; max-height: calc(92vh - 28px); height: auto; margin: 0 auto; }
+.lightbox:not(.actual) .lightbox-zoom { width: 100%; }
+/* Full size: the image at its own pixels, and the area scrolls so small text can be read. */
+.lightbox.actual .lightbox-zoom { width: max-content; cursor: zoom-out; }
+.lightbox.actual img { width: auto; max-width: none; }
 .lightbox .close { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--ink); color: #fff; font-size: 1.4rem; line-height: 1; cursor: pointer; }
 
 @media (max-width: 860px) {

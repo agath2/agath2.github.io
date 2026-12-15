@@ -100,10 +100,20 @@ document.querySelectorAll('.zoom').forEach(btn => {
   btn.addEventListener('click', () => {
     boxImg.src = btn.dataset.full;
     boxImg.alt = btn.dataset.alt;
+    setActual(false);
     box.showModal();
   });
 });
 box.addEventListener('click', e => { if (e.target === box) box.close(); }); // the dimmed backdrop
+
+// Click the enlarged image to see it at its real pixel size (and scroll around it); click again to fit.
+const boxZoom = document.getElementById('lightbox-zoom');
+function setActual(on) {
+  box.classList.toggle('actual', on);
+  boxZoom.setAttribute('aria-label', on ? 'Fit to window' : 'Show at full size');
+  if (!on) box.querySelector('.lightbox-scroll').scrollTo(0, 0);
+}
+boxZoom.addEventListener('click', () => setActual(!box.classList.contains('actual')));
 // A click on the blank background (not the paper, the folder itself, or a link) puts it back too.
 addEventListener('click', e => {
   if (!e.target.closest('.paper, .file, .back, .divider, .front, dialog, a')) putBack();
